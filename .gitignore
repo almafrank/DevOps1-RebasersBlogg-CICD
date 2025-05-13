@@ -18,7 +18,7 @@ flask_env/
 
 # Miljövariabler & känslig data
 .env
-
+.venv
 # Loggfiler
 *.log
 logs/
