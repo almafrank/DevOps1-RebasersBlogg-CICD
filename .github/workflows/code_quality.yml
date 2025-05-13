@@ -1,6 +1,13 @@
 name: Lint checks
 
 on:
+  push:
+    branches: 
+      - main
+      
+  pull_request:
+    branches:
+      - main
   # TODO: körs vid skapande av pull request
   # TODO: körs vid push till main branch
 
@@ -9,6 +16,23 @@ jobs:
     name: lint # <-- detta namn visas i repo settings
     runs-on: ubuntu-latest
     steps:
+      - name: Check_out_repo
+        uses: actions/checkout@v4
+      - name: Install_python_3.12
+        uses: actions/setup-python@v5
+        with: 
+          python-version: 3.12
+        
+      - name: Install_dependencies
+        run: |
+          pip install -r requirements-dev.txt
+
+      - name: Run_ruff_formatting_and_lint_control
+        run: |
+          ruff format .
+          ruff check . --fix
+
+    
       # TODO: Checka ut repot
       # TODO: Installera Python 3.12
       # TODO: Installera beroenden från requirements-dev.txt
