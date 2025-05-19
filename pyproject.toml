@@ -25,6 +25,7 @@ line-ending = "auto"
 addopts = [
   "--cov=app",
   # TODO: ge fel om inte coverage målet nås
+  "--cov-fail-under=75",
   # TODO: (bonus) generera coverage rapport på format som github och andra plugins kan läsa från
   "--cov-report=term-missing",
   "--cov-report=html",
@@ -42,3 +43,4 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+
