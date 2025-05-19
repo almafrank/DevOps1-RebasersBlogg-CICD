@@ -34,7 +34,7 @@ jobs:
       - name: Run_ruff_formatting_and_lint_control
         run: |
           ruff format .
-          ruff check . --fix
+          ruff check . 
 
     
       
