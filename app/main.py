@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+
 from .routers import api, web
 
 def create_app() -> FastAPI:
