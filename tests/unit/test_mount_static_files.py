@@ -1,8 +1,8 @@
-from app.main import _mount_static_files
-
 from pathlib import Path
 
 from fastapi import FastAPI
+
+from app.main import _mount_static_files
 
 def test_mount_static_files():
     # GIVEN
