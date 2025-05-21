@@ -1,13 +1,9 @@
 import pytest
-import hamcrest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pathlib import Path
-from unittest.mock import patch, MagicMock
-import os
 import shutil
 import app.main
-
 # Define a temporary content for robots.txt
 MOCKED_ROBOTS_TXT_CONTENT = """
 User-agent: *
@@ -76,9 +72,9 @@ def test_register_misc_routes():
     
     
     
-    print(f"\n--- Raw Response Text ---\n{repr(response.text)}")
-    print(f"\n--- Normalized Actual Content ---\n{repr(actual_content_normalized)}")
-    print(f"\n--- Normalized Expected Content ---\n{repr(expected_content_normalized)}")
+    print(f"\n--- Raw Response Text ---\n{response.text!r}")
+    print(f"\n--- Normalized Actual Content ---\n{actual_content_normalized!r}")
+    print(f"\n--- Normalized Expected Content ---\n{expected_content_normalized!r}")
     print(f"\n--- Are they exactly equal after normalization? {actual_content_normalized == expected_content_normalized}")
     
     assert actual_content_normalized == expected_content_normalized
