@@ -1,7 +1,9 @@
-from fastapi.testclient import TestClient
 from unittest.mock import AsyncMock, patch
-from app.main import create_app
+
+from fastapi.testclient import TestClient
 from hamcrest import assert_that, contains_string, equal_to
+
+from app.main import create_app
 
 
 @patch("app.routers.web.feature_admin_enabled")
