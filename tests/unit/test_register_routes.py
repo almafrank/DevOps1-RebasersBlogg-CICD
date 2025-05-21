@@ -26,6 +26,8 @@ def test_register_routers_web_and_api_is_valid(mock_data_router_api, mock_data_r
     # innehåller endpoints som grupperar vägar i applikationen-en del av FAST API applikationen är API router 
     # den andra är web routern)
     app =Mock()
+    app.include_router =Mock()
+
 
     #When: anropar funktionen "register_routers"
     _register_routers(app)
@@ -54,6 +56,7 @@ def test_register_routers_creates_error_message_if_api_routers_missing(mock_data
     mock_data_web_router.router=Mock()
 
     app=Mock()
+    app.include_router =Mock()
 
     
     #Then kontrollerar att ett error meddelande visas
@@ -72,6 +75,8 @@ def test_register_routers_creates_error_message_if_both_routers_missing(mock_dat
     del mock_data_web_router.router
 
     app=Mock()
+    app.include_router =Mock()
+
 
     
     #Then kontrollerar att ett error meddelande visas
