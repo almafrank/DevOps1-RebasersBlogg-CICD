@@ -1,15 +1,11 @@
+import shutil
 from pathlib import Path
 
-import shutil
-
+import pytest
 from fastapi import FastAPI
-
 from fastapi.testclient import TestClient
 
-import pytest
-
 import app.main
-
 
 # Define a temporary content for robots.txt
 MOCKED_ROBOTS_TXT_CONTENT = """
