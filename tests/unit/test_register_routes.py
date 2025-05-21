@@ -1,5 +1,6 @@
 import pytest
-from unittest.mock import Mock, patch, call
+from unittest.mock import Mock, call, patch 
+
 from app.main import _register_routers
 from hamcrest import assert_that, equal_to
 
