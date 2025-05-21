@@ -1,8 +1,13 @@
 from pathlib import Path
+
 import shutil
+
 from fastapi import FastAPI
+
 from fastapi.testclient import TestClient
+
 import pytest
+
 import app.main
 
 
