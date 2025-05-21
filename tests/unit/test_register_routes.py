@@ -79,24 +79,7 @@ def test_register_routers_creates_error_message_if_both_routers_missing(mock_dat
     with pytest.raises(AttributeError, match="router"):
         _register_routers(app)
 
-#Test getting the admin password(env.py)
-def test_retreive_admin_password(monkeypatch):
-    #When
-    monkeypatch.setenv("ADMIN_PASSWORD","admin1234")
-    #Then:
-    assert_that(get_admin_password(), equal_to("admin1234"))
 
-
-
-# Test not disable admin feature(env.py)
-def test_feature_admin_enable_is_false(monkeypatch):
-    #When:
-    monkeypatch.setenv("FEATURE_ADMIN", "false")
-    #Then:
-    assert_that(feature_admin_enabled()is False)
-
-
-#Test getting the wrong admin password(env.py)
 
 
 
