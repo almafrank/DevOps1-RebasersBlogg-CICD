@@ -6,16 +6,17 @@ from hamcrest import assert_that, contains_string, equal_to
 
 @patch("app.routers.web.feature_admin_enabled")
 @patch("app.routers.web.get_dynamo_client")
-def test_get_admin_route(mock_get_db,mock_feature_enable):
-    #Given: mockad version av åtkomlig admin och databasen
-    mock_feature_enable.return_value=True
+def test_get_admin_route(mock_get_db,mock_admin_feature_enable):
+    #Given: mockad version av åtkomlig admin och databas
+    mock_admin_feature_enable.return_value=True
     mock_database=AsyncMock()
     mock_database.list_posts.return_value=[{"title":"Admin Posts"}]
     mock_get_db.return_value=mock_database
 
-    app=create_app() #Fastapi-> web api
+    app=create_app() #Skapar Fast API-> ramverk för web api
     
-    client=TestClient(app)
+    client=TestClient(app) # Skapar client för HTTP-anrop
+
     #When anropa client med routen admin
     respons_data=client.get("/admin")
 
