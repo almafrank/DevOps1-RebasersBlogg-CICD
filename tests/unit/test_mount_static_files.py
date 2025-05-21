@@ -1,4 +1,3 @@
-import pytest
 from app.main import _mount_static_files
 from pathlib import Path
 
