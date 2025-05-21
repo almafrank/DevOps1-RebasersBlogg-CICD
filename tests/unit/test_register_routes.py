@@ -1,10 +1,8 @@
 import pytest
-import os
 from unittest.mock import Mock, patch, call
-from fastapi import FastAPI
 from app.main import _register_routers
 from hamcrest import assert_that, equal_to
-from app.env import get_admin_password, feature_admin_enabled
+
 
 
 
