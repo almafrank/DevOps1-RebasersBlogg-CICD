@@ -10,6 +10,7 @@ from app.main import create_app
 @patch("app.routers.web.get_admin_password")
 @patch("app.routers.web.feature_admin_enabled")
 def test_create_post_from_form(mock_feature_admin,mock_get_admin_password,mock_get_db):
+    #given
     app = create_app()
     client = TestClient(app)
     mock_db = AsyncMock()
@@ -24,9 +25,10 @@ def test_create_post_from_form(mock_feature_admin,mock_get_admin_password,mock_g
         "image_text":"test text"
     }
 
+    #when
     response = client.post("/admin/create", data=data)
-    print(response.text)
-
+    
+    #then
     assert_that(response.url,equal_to("http://testserver/"))
 
 
@@ -34,6 +36,8 @@ def test_create_post_from_form(mock_feature_admin,mock_get_admin_password,mock_g
 @patch("app.routers.web.get_admin_password")
 @patch("app.routers.web.feature_admin_enabled")
 def test_create_post_from_not_form(mock_feature_admin,mock_get_admin_password,mock_get_db):
+
+    #given
     app = create_app()
     client = TestClient(app)
     mock_db = AsyncMock()
@@ -48,8 +52,9 @@ def test_create_post_from_not_form(mock_feature_admin,mock_get_admin_password,mo
         "image_text":"test text"
     }
 
+    #when
     response = client.post("/admin/create", data=data)
-
+    #then
     assert_that(response.status_code,equal_to(403))
 
 
@@ -57,6 +62,7 @@ def test_create_post_from_not_form(mock_feature_admin,mock_get_admin_password,mo
 @patch("app.routers.web.get_admin_password")
 @patch("app.routers.web.feature_admin_enabled")
 def test_create_post_from_not_password(mock_feature_admin,mock_get_admin_password,mock_get_db):
+    #given
     app = create_app()
     client = TestClient(app)
     mock_db = AsyncMock()
@@ -70,6 +76,7 @@ def test_create_post_from_not_password(mock_feature_admin,mock_get_admin_passwor
         "image_url":"test url",
         "image_text":"test text"
     }
+    #when
     response = client.post("/admin/create", data=data)
-
+    #then
     assert_that(response.text, contains_string("Fel lösenord"))
