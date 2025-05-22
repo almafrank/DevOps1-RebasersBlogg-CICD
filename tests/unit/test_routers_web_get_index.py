@@ -1,9 +1,10 @@
-from app.routers.web import *
+from unittest.mock import AsyncMock, patch
+
+from fastapi.testclient import TestClient
+from hamcrest import assert_that, contains_string, equal_to
+
 from app.main import create_app
 from app.models import PostListItem
-from unittest.mock import patch, AsyncMock
-from fastapi.testclient import TestClient
-from hamcrest import assert_that, equal_to, contains_string
 
 
 @patch("app.routers.web.get_dynamo_client")
@@ -20,7 +21,8 @@ def test_index_get(mock_datetime,mock_get_db):
 
     #then
     response = client.get("/")
-
+    print(response.text)
     assert_that(response.status_code, equal_to(200))
     assert_that(response.text, contains_string("test"))
     
+
