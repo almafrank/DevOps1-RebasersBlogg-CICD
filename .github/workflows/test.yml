@@ -26,7 +26,7 @@ jobs:
       # TODO: 3) Installera beroenden
       - name: Install_dependencies
         run: |
-          pip install -r requirements-dev.txt
+          pip install -r requirements.txt
 
       # TODO: 4) Kör enhetstester med coverage
       - name: Run unit tests with coverage  
