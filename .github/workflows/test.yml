@@ -2,6 +2,9 @@ name: Test & Coverage
 
 on:
   # TODO: Kör tester på alla PR mot main
+  push:
+    branches: 
+      - RD-30-Lägga-till-test-covege-workflow-i-test.yaml-fil
   # TODO: Kör tester även vid push till main
 
 jobs:
