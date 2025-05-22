@@ -11,11 +11,21 @@ jobs:
 
     steps:
       # TODO: 1) Checka ut koden
+      - name: Check_out_repo
+        uses: actions/checkout@v4
 
       # TODO: 2) Installera rätt Python-version
+      - name: Install_python_3.12
+        uses: actions/setup-python@v5
+        with: 
+          python-version: 3.12
 
       # TODO: 3) Installera beroenden
+      - name: Install_dependencies
+        run: |
+          pip install -r requirements-dev.txt
 
       # TODO: 4) Kör enhetstester med coverage
-
+      - name: Run unit tests with coverage  
+        run: make test
       # TODO: 5) (Valfritt) Ladda upp coverage-rapport som artefakt
