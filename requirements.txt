@@ -65,3 +65,5 @@ urllib3==2.4.0
     # via botocore
 uvicorn==0.34.2
     # via -r requirements.in
+httpx
+    # via fastapi
