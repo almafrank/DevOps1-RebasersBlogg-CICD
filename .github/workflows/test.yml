@@ -27,6 +27,7 @@ jobs:
       - name: Install_dependencies
         run: |
           pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       # TODO: 4) Kör enhetstester med coverage
       - name: Run unit tests with coverage  
