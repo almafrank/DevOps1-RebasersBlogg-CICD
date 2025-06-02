@@ -38,11 +38,11 @@ def test_localstack_is_reachable():
 
 
 def test_ddb_table_exists():
-    # GIVEN en dynamodb klient med localstack endpoint
+    # GIVEN en dynamodb klient med localstack endpoint test
     ddb = boto3.client("dynamodb", **get_aws_credentials())
 
     # WHEN vi listar tabeller
-    tables = ddb.list_tables()["TableNames"]
+    tables = ddb.list_tables()["TableNames"]s
 
     # THEN ska DevOps1_Posts-tabellen finnas
     assert_that(TABLE_NAME in tables, is_(True))
