@@ -1,7 +1,8 @@
+from datetime import datetime, timezone
 from typing import Optional
+
 import boto3
 from botocore.exceptions import ClientError
-from datetime import datetime, timezone
 
 from app.env import feature_ddb_enabled, get_aws_credentials
 from app.models import PostIn, PostListItem, PostOut
@@ -80,7 +81,7 @@ class DynamoClient:
         Ta bort ett inlägg via dess ID.
         """
         try:
-            response = self._table.delete_item(
+            self._table.delete_item(
                 Key={"id": post_id},
                 ConditionExpression="attribute_exists(id)",
             )
