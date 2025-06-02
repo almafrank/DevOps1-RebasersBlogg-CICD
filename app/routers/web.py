@@ -18,7 +18,7 @@ templates = Jinja2Templates(directory="app/templates")
 async def index(request: Request):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     db = get_dynamo_client()
-    posts = db.list_posts()
+    posts = await db.list_posts()
     return templates.TemplateResponse(
         "index.html", {"request": request, "timestamp": now, "posts": posts}
     )
@@ -27,7 +27,7 @@ async def index(request: Request):
 @router.get("/posts/{post_id}", response_class=HTMLResponse)
 async def view_post(request: Request, post_id: str):
     db = get_dynamo_client()
-    post = db.get_post(post_id)
+    post = await db.get_post(post_id)
     if not post:
         return HTMLResponse(status_code=404, content="Post not found")
 
@@ -40,7 +40,7 @@ async def admin_panel(request: Request):
         raise HTTPException(status_code=403, detail="Adminfunktionalitet är avstängd")
 
     db = get_dynamo_client()
-    posts = db.list_posts()
+    posts = await db.list_posts()
     return templates.TemplateResponse(
         "admin.html", {"request": request, "error": None, "posts": posts}
     )
