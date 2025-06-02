@@ -42,7 +42,7 @@ def test_ddb_table_exists():
     ddb = boto3.client("dynamodb", **get_aws_credentials())
 
     # WHEN vi listar tabeller
-    tables = ddb.list_tables()["TableNames"]s
+    tables = ddb.list_tables()["TableNames"]
 
     # THEN ska DevOps1_Posts-tabellen finnas
     assert_that(TABLE_NAME in tables, is_(True))
