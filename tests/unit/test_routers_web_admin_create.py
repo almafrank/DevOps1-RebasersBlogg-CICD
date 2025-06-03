@@ -1,4 +1,4 @@
-from unittest.mock import AsyncMock, patch
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 from hamcrest import assert_that, contains_string, equal_to
@@ -13,7 +13,7 @@ def test_create_post_from_form(mock_feature_admin,mock_get_admin_password,mock_g
     #given
     app = create_app()
     client = TestClient(app)
-    mock_db = AsyncMock()
+    mock_db = MagicMock()
     mock_get_db.return_value = mock_db
     mock_feature_admin.return_value = True
     mock_get_admin_password.return_value = "admin1234"
@@ -40,7 +40,7 @@ def test_create_post_from_not_form(mock_feature_admin,mock_get_admin_password,mo
     #given
     app = create_app()
     client = TestClient(app)
-    mock_db = AsyncMock()
+    mock_db = MagicMock()
     mock_get_db.return_value = mock_db
     mock_feature_admin.return_value = False
     mock_get_admin_password.return_value = "admin1234"
@@ -65,7 +65,7 @@ def test_create_post_from_not_password(mock_feature_admin,mock_get_admin_passwor
     #given
     app = create_app()
     client = TestClient(app)
-    mock_db = AsyncMock()
+    mock_db = MagicMock()
     mock_get_db.return_value = mock_db
     mock_feature_admin.return_value = True
     mock_get_admin_password.return_value = "blabla"

@@ -1,4 +1,4 @@
-from unittest.mock import AsyncMock, patch
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 from hamcrest import assert_that, contains_string, equal_to
@@ -11,7 +11,7 @@ from app.main import create_app
 def test_get_admin_route(mock_get_db,mock_admin_feature_enable):
     #Given: mockad version av åtkomlig admin och databas
     mock_admin_feature_enable.return_value=True
-    mock_database=AsyncMock()
+    mock_database=MagicMock()
     mock_database.list_posts.return_value=[{"title":"Admin Posts"}]
     mock_get_db.return_value=mock_database
 
@@ -35,7 +35,7 @@ def test_admin_is_disable(mock_get_db,mock_feature_enable):
     #Given: 
     mock_feature_enable.return_value=False
 
-    mock_db=AsyncMock()# hämtar post listan från databasen
+    mock_db=MagicMock()# hämtar post listan från databasen
     mock_db.list_posts.return_value=[{"title":"Admin Posts"}]
     mock_get_db.return_value=mock_db # mockad dbatabas
 

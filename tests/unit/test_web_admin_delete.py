@@ -1,4 +1,4 @@
-from unittest.mock import AsyncMock, patch
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 from hamcrest import assert_that, equal_to
@@ -11,7 +11,7 @@ from app.main import create_app
 @patch("app.routers.web.get_dynamo_client")
 def test_admin_is_enable_and_can_delete_post(mock_db_data, mock_admin_feature_enable, mock_admin_password): 
     #Given:
-    mock_db=AsyncMock()
+    mock_db=MagicMock()
     mock_db.list_posts.return_value=[
         {"id":"1"},
         {"id":"2"},
