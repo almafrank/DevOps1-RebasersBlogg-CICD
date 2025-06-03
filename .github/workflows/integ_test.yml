@@ -1,8 +1,19 @@
 name: Integration tests
 
 on:
-  # TODO: Kör integ-tester på alla PR mot main
   # TODO: Kör integ-tester även vid push till main
+  push:
+    branches: 
+      - main
+      - Workflow_integration_test
+      
+  # TODO: Kör integ-tester på alla PR mot main
+  pull_request:
+    branches:
+      - main
+      
+
+  
 
 jobs:
   integ-test:
@@ -11,12 +22,24 @@ jobs:
 
     steps:
       # TODO: 1) Checka ut koden
+      - name: check_out_repo
+        uses: actions/checkout@v4
 
       # TODO: 2) Installera rätt Python-version
-
+      - name: install_python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12 
       # TODO: 3) Installera beroenden
+      - name: install_dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       # TODO: 4) Starta localstack
+      - name: start_local_stack
+        run: docker compose up -d localstack
+	           
 
       - name: Vänta på att LocalStack är redo
         run: |
@@ -26,7 +49,14 @@ jobs:
           done
 
       # TODO: 5) Initiera DDB-tabeller (infra/local/init.py)
+      - name: initiate_ddb_tables
+        uses: python infra.local.init
+
 
       # TODO: 6) Kör alla integrationstest
+      - name: run_integration_tests
+        run: python pytest --no-cov tests/integration
 
       # TODO: 7) Stoppa docker
+      - name: stop_docker
+        run: docker compose down
