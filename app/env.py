@@ -59,4 +59,4 @@ def feature_ddb_enabled() -> bool:
 
 
 def feature_admin_enabled() -> bool:
-    return _get_flag("FEATURE_ADMIN", default="false")
+    return _get_flag("FEATURE_ADMIN", default="true")
