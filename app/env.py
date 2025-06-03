@@ -55,7 +55,7 @@ def get_aws_credentials() -> dict:
 
 
 def feature_ddb_enabled() -> bool:
-    return _get_flag("FEATURE_DDB", default="false")
+    return _get_flag("FEATURE_DDB", default="true")
 
 
 def feature_admin_enabled() -> bool:
