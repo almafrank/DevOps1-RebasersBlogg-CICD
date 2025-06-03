@@ -26,6 +26,7 @@ jobs:
         env:
           SERVICES: dynamodb
           DEBUG: 1
+          
 
     steps:
       # TODO: 1) Checka ut koden
