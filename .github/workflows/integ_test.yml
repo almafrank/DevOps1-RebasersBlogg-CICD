@@ -38,7 +38,7 @@ jobs:
 
       # TODO: 4) Starta localstack
       - name: start_local_stack
-        run: docker-compose up localstack
+        run: docker compose up -d localstack
 
       - name: Vänta på att LocalStack är redo
         run: |
