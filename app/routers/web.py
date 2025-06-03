@@ -15,19 +15,19 @@ templates = Jinja2Templates(directory="app/templates")
 
 
 @router.get("/", response_class=HTMLResponse)
-async def index(request: Request):
+def index(request: Request):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     db = get_dynamo_client()
-    posts = await db.list_posts()
+    posts = db.list_posts()
     return templates.TemplateResponse(
         "index.html", {"request": request, "timestamp": now, "posts": posts}
     )
 
 
 @router.get("/posts/{post_id}", response_class=HTMLResponse)
-async def view_post(request: Request, post_id: str):
+def view_post(request: Request, post_id: str):
     db = get_dynamo_client()
-    post = await db.get_post(post_id)
+    post = db.get_post(post_id)
     if not post:
         return HTMLResponse(status_code=404, content="Post not found")
 
@@ -35,19 +35,19 @@ async def view_post(request: Request, post_id: str):
 
 
 @router.get("/admin", response_class=HTMLResponse)
-async def admin_panel(request: Request):
+def admin_panel(request: Request):
     if not feature_admin_enabled():
         raise HTTPException(status_code=403, detail="Adminfunktionalitet är avstängd")
 
     db = get_dynamo_client()
-    posts = await db.list_posts()
+    posts = db.list_posts()
     return templates.TemplateResponse(
         "admin.html", {"request": request, "error": None, "posts": posts}
     )
 
 
 @router.post("/admin/create", response_class=HTMLResponse)
-async def create_post_from_form(
+def create_post_from_form(
     request: Request,
     password: str = Form(...),
     title: str = Form(...),
@@ -69,7 +69,7 @@ async def create_post_from_form(
 
 
 @router.post("/admin/delete", response_class=HTMLResponse)
-async def delete_post_from_form(
+def delete_post_from_form(
     request: Request, password: str = Form(...), post_id: str = Form(...)
 ):
     if not feature_admin_enabled():
@@ -86,7 +86,7 @@ async def delete_post_from_form(
 
 
 @router.get("/status", response_class=HTMLResponse)
-async def status(request: Request):
+def status(request: Request):
   
   
   #Hämta commit hash
