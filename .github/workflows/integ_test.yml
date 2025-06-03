@@ -11,14 +11,21 @@ on:
   pull_request:
     branches:
       - main
-      
-
-  
+       
 
 jobs:
   integ-test:
     name: integ-test # Det här namnet syns under ”Required status checks”
     runs-on: ubuntu-latest
+
+    services:
+      localstack:
+        image: localstack/localstack
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: dynamodb
+          DEBUG: 1
 
     steps:
       # TODO: 1) Checka ut koden
