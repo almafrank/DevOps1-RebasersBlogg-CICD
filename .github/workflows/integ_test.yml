@@ -49,7 +49,7 @@ jobs:
 
       # TODO: 5) Initiera DDB-tabeller (infra/local/init.py)
       - name: initiate_ddb_tables
-        uses: python infra.local.init
+        run: python infra.local.init
 
 
       # TODO: 6) Kör alla integrationstest
