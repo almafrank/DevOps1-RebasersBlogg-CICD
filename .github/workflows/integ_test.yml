@@ -22,11 +22,10 @@ jobs:
       localstack:
         image: localstack/localstack
         ports:
-          - 4566:4566
+          - 8000:8000
         env:
           SERVICES: dynamodb
           DEBUG: 1
-          
 
     steps:
       # TODO: 1) Checka ut koden
