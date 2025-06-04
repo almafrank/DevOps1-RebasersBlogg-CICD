@@ -1,8 +1,5 @@
 
-from fastapi.testclient import TestClient 
-from hamcrest import assert_that, contains_string, equal_to, is_
-
-
+from fastapi.testclient import TestClient
 
 from app.routers import web
 
