@@ -33,6 +33,14 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
+      # purge localstack image
+      - name: remove_localstack_image
+        run: docker rmi localstack/localstack || true
+
+      # purge builder image
+      - name: prune_docker_builder_cache
+        run: docker builder prune -af || true
+
       # TODO: 4) Starta localstack
       - name: start_local_stack
         run: docker compose up -d localstack
