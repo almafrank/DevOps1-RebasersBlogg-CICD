@@ -13,5 +13,3 @@ def test_get_status():
     response = client.get("/status")
     #THEN make sure it is reachable and "ok"
     assert response.status_code == 200
-    
-    
