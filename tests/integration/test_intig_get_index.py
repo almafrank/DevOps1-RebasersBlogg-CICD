@@ -7,7 +7,7 @@ from hamcrest import assert_that, contains_string, equal_to
 from app.main import create_app
 
 
-#given
+#given .
 @pytest.fixture(scope="module", autouse=True)
 def client():
     os.environ["FEATURE_DDB"]="true"
