@@ -38,12 +38,12 @@ jobs:
       - name: start_local_stack
         run: docker compose up -d localstack
 
-      - name: Vänta på att LocalStack är redo
-        run: |
-          until curl -s http://localhost:4566/health | grep '"dynamodb": *{"status": *"running"}'; do
-            echo "Väntar på LocalStack..."
-            sleep 3
-          done
+      # - name: Vänta på att LocalStack är redo
+      #   run: |
+      #     until curl -s http://localhost:4566/health | grep '"dynamodb": *{"status": *"running"}'; do
+      #       echo "Väntar på LocalStack..."
+      #       sleep 3
+      #     done
 
       # TODO: 5) Initiera DDB-tabeller (infra/local/init.py)
       - name: initiate_ddb_tables
