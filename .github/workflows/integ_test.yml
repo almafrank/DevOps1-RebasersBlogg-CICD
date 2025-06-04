@@ -18,15 +18,6 @@ jobs:
     name: integ-test # Det här namnet syns under ”Required status checks”
     runs-on: ubuntu-latest
 
-    services:
-      localstack:
-        image: localstack/localstack
-        ports:
-          - 8000:8000
-        env:
-          SERVICES: dynamodb
-          DEBUG: 1
-
     steps:
       # TODO: 1) Checka ut koden
       - name: check_out_repo
