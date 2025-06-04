@@ -41,6 +41,9 @@ jobs:
       - name: prune_docker_builder_cache
         run: docker builder prune -af || true
 
+      - name: Pull clean localstack image
+        run: docker pull localstack/localstack:latest
+
       # TODO: 4) Starta localstack
       - name: start_local_stack
         run: docker compose up -d localstack
