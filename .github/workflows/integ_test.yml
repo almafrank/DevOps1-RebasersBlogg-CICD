@@ -52,7 +52,7 @@ jobs:
 
       # TODO: 6) Kör alla integrationstest
       - name: run_integration_tests
-        run: python pytest --no-cov tests/integration
+        run: python -m pytest --no-cov tests/integration
 
       # TODO: 7) Stoppa docker
       - name: stop_docker
