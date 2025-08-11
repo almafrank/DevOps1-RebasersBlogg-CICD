@@ -150,20 +150,20 @@ def status(request: Request):
   #returnerar commit hash, commit id: abv345
   #konvertera byte till string med decode
   #tar bort radslut
-  commit_id_hash=subprocess.check_output(
+    commit_id_hash=subprocess.check_output(
      ["git", "rev-parse", "HEAD"]
   ).decode("utf-8").strip()
 
   #Kollar och visar efter uncommited changes
   #visar ändrade/nya eller flyttade filer, dvs uncommited
-  uncommitted_changes=subprocess.check_output(
+    uncommitted_changes=subprocess.check_output(
      ["git", "status", "--porcelain"]
   ).decode("utf-8").strip()
 
-  if uncommitted_changes:
+    if uncommitted_changes:
      commit_id_hash += "(uncommitted changes)"
   #rendera HTML page
-  return templates.TemplateResponse(
+    return templates.TemplateResponse(
      "status.html",{"request":request, "commit_hash":commit_id_hash}
   )
 
