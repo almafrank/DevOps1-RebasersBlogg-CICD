@@ -6,12 +6,10 @@ router = APIRouter()
 
 
 @router.get("/health")
-async def health():
+def health():
 
     return ({"status": "ok"})
-#=======
-    # TODO: implementera
-    raise NotImplementedError
+
 
 
 
