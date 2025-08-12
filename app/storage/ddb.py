@@ -4,7 +4,7 @@ from typing import Optional
 import boto3
 from botocore.exceptions import ClientError
 
-from app.env import feature_ddb_enabled, get_aws_credentials #get_dynamodb_config
+from app.env import feature_ddb_enabled, get_dynamodb_config
 from app.models import PostIn, PostListItem, PostOut
 
 TABLE_NAME = "DevOps1_Posts"
@@ -16,24 +16,22 @@ class DynamoClient:
     """
 
     def __init__(self):
-        self._dynamodb = boto3.resource("dynamodb", **get_aws_credentials())
-        self._table = self._dynamodb.Table(TABLE_NAME)
-        #print("[DDB] Initializing DynamoDB client")
-        #config = get_dynamodb_config()
-        #print(
-        #    f"[DDB] Config: region={config.get('region_name')}, endpoint={config.get('endpoint_url', 'AWS default')}"
-        #)
+        print("[DDB] Initializing DynamoDB client")
+        config = get_dynamodb_config()
+        print(
+            f"[DDB] Config: region={config.get('region_name')}, endpoint={config.get('endpoint_url', 'AWS default')}"
+        )
 
-        #try:
-        #    self._dynamodb = boto3.resource("dynamodb", **config)
-        #    self._table = self._dynamodb.Table(TABLE_NAME)
-        #    print(f"[DDB] Successfully initialized DynamoDB client for table: {TABLE_NAME}")
-        #except Exception as e:
-        #    print(f"[ERROR] Failed to initialize DynamoDB client: {e!s}")
-        #    import traceback
-        #
-        #    print(f"[ERROR] Traceback: {traceback.format_exc()}")
-        #    raise
+        try:
+            self._dynamodb = boto3.resource("dynamodb", **config)
+            self._table = self._dynamodb.Table(TABLE_NAME)
+            print(f"[DDB] Successfully initialized DynamoDB client for table: {TABLE_NAME}")
+        except Exception as e:
+            print(f"[ERROR] Failed to initialize DynamoDB client: {e!s}")
+            import traceback
+
+            print(f"[ERROR] Traceback: {traceback.format_exc()}")
+            raise
 
     def list_posts(self) -> list[PostListItem]:
         """
