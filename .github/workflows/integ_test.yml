@@ -19,6 +19,7 @@ jobs:
 
     env:
       FEATURE_ADMIN: "true"
+      ADMIN_PASSWORD: "admin1234"
 
     steps:
       # TODO: 1) Checka ut koden
