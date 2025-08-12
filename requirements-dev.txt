@@ -52,8 +52,9 @@ ruff==0.12.8
 urllib3==2.5.0
     # via requests
 wheel==0.45.1
-    # via pip-tools
+    # via pip-tool
 
+httpx
 # The following packages are considered to be unsafe in a requirements file:
 # pip
 # setuptools
