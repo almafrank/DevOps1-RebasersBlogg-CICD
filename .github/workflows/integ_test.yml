@@ -17,6 +17,17 @@ jobs:
     name: integ-test # Det här namnet syns under ”Required status checks”
     runs-on: ubuntu-latest
 
+    env:
+      FEATURE_DDB: "true"
+      FEATURE_ADMIN: "true"
+      ADMIN_PASSWORD: "admin1234"
+
+# AWS inställningar för att kunna köra lokalt (Localstack)
+      AWS_ACCESS_KEY_ID: "test"
+      AWS_SECRET_ACCESS_KEY: "test"
+      AWS_REGION: "us-east-1"
+      AWS_ENDPOINT_URL: "http://localhost:4566"  
+
     steps:
       # TODO: 1) Checka ut koden
       - name: check_out_repo
