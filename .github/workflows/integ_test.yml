@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
+      AWS_REGION: "us-east-1"
+      AWS_ACCESS_KEY_ID: "test"
+      AWS_SECRET_ACCESS_KEY: "test"
+      AWS_ENDPOINT_URL: "https://localhost:4566"
       FEATURE_ADMIN: "true"
       ADMIN_PASSWORD: "admin1234"
 
