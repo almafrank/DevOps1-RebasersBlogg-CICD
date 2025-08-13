@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: ["Integration tests"]
     types: [completed]
-    branches: [main]
+    branches: [main, def-github-variables]
   workflow_dispatch:
 
 permissions:
@@ -118,6 +118,8 @@ jobs:
       # - https://guywaldman.com/tidbits/github-actions-step-outputs
       - name: Run E2E tests
         run: pytest tests/system -v
+        env:
+          APPRUNNER_URL: ${{ steps.infra_outputs.outputs.apprunner_arn  }}
 
       # 7. Tagga Release
       - name: Tag successful deployment
