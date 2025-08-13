@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: ["Integration tests"]
     types: [completed]
-    branches: [main, def-github-variables]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
