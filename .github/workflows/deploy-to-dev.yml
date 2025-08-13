@@ -117,9 +117,9 @@ jobs:
       # - https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#env
       # - https://guywaldman.com/tidbits/github-actions-step-outputs
       - name: Run E2E tests
-        run: pytest tests/system -v
         env:
           APPRUNNER_URL: ${{ steps.infra_outputs.outputs.apprunner_url  }}
+        run: pytest tests/system -v
 
       # 7. Tagga Release
       - name: Tag successful deployment
