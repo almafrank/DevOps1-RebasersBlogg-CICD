@@ -119,7 +119,7 @@ jobs:
       - name: Run E2E tests
         run: pytest tests/system -v
         env:
-          APPRUNNER_URL: ${{ steps.infra_outputs.outputs.apprunner_arn  }}
+          APPRUNNER_URL: ${{ steps.infra_outputs.outputs.apprunner_url  }}
 
       # 7. Tagga Release
       - name: Tag successful deployment
