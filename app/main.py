@@ -41,7 +41,7 @@ def create_app() -> FastAPI:
 
     @app.on_event("startup")
     async def startup_event():
-        print("[STARTUP] FastAPI server ready on port 8000")
+        print("[STARTUP] FastAPI server ready on port 8000!")
 
     _register_routers(app)
     _mount_static_files(app)
