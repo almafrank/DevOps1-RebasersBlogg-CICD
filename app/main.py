@@ -15,7 +15,7 @@ def _register_routers(app: FastAPI) -> None:
 
 def _mount_static_files(app: FastAPI) -> None:
     """Serve /static from the right folder."""
-    # Use Path to build a stable, import-relative path
+    # Use Path to build a stable, import-relative path 1
     static_dir = Path(__file__).parent / "static"
     app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 
