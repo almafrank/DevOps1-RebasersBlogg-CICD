@@ -1,6 +1,8 @@
+from unittest.mock import MagicMock, patch
+
+from hamcrest import assert_that, has_length
+
 from app.storage.ddb import get_dynamo_client
-from unittest.mock import MagicMock,patch
-from hamcrest import assert_that,has_length
 
 
 @patch("app.storage.ddb.boto3.resource")

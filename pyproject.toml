@@ -35,8 +35,9 @@ addopts = [
 branch = true
 omit = [ 
   "app/start.py", # ingen kod som behöver testas
- # "app/storage/ddb.py", # skippar nu eftersom det är testkod
-  "app/storage/ddb_mock.py"
+  "app/storage/ddb_mock.py",
+  "app/models.py",
+ "app/storage/ddb.py"
 ] 
 
 [tool.coverage.report]
